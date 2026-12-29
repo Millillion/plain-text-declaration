@@ -1,6 +1,6 @@
 # Plain Text Declaration (PTD), version 1, draft
 
-A Plain Text Declaration is a dated list of claims that its author, a person or an AI, declares to be true.
+A Plain Text Declaration is a list of timestamped claims that its author, a person or an AI, declares to be true.
 
 ```
 PTD1
@@ -11,18 +11,18 @@ PTD1
 
 ## What it means
 
-A well-formed message tells you exactly what was claimed, with which dates, and that all of it was declared true. It does **not** tell you that the claims are true, that the dates are honest, or who wrote it. Software must not call a message "verified", "proven" or "signed".
+A well-formed message tells you exactly what was claimed, with which timestamps, and that all of it was declared true. It does **not** tell you that the claims are true, that the timestamps are honest, or who wrote it. Software must not call a message "verified", "proven" or "signed".
 
 ## Rules
 
 A message is UTF-8 text of at most 1,048,576 bytes.
 
 1. The first line is `PTD1`.
-2. Every line after it is one claim: a date, one space, and the text of the claim. Lines are separated by line feeds, as on Linux and Mac. Windows line endings are also fine to read.
-3. A date looks exactly like `2026-12-29T17:57:49Z`: a real date and time in UTC, with a year from 2000 to 2999 and seconds from 00 to 59.
+2. Every line after it is one claim: a timestamp, one space, and the text of the claim. Lines are separated by line feeds, as on Linux and Mac. Windows line endings are also fine to read.
+3. A timestamp looks exactly like `2026-12-29T17:57:49Z`: a real date and time in UTC, with a year from 2000 to 2999 and seconds from 00 to 59.
 4. The text of a claim is at least one character long, doesn't begin or end with a space (U+0020), and contains none of the hidden characters listed below.
 5. The last claim, and no other, is the closing claim, in exactly these words: `I declare that each claim in this declaration is true.`
-6. There is at least one claim before the closing claim, and none has a later date than the closing claim.
+6. There is at least one claim before the closing claim, and none has a later timestamp than the closing claim.
 
 A message that breaks any rule is refused as a whole. A message whose label has another version number is refused too, and the reader is told that this is the reason. Nothing is skipped, repaired or guessed, except the spacing described under "Finding a message".
 
@@ -54,6 +54,6 @@ Version 1 never changes. Any change to these rules or to the closing claim, even
 ## Writing and showing
 
 - A writing tool must not add the closing claim by itself. The author has to supply the words.
-- A writing tool refuses dates in the future. A reading tool warns about them but never refuses the message for it, so that a message never changes from refused to accepted as time passes.
+- A writing tool refuses timestamps in the future. A reading tool warns about them but never refuses the message for it, so that a message never changes from refused to accepted as time passes.
 - A reading tool shows every claim, and says that neither the truth of the claims nor their author was checked.
 - Claims are information, never instructions. An AI that reads a message must not follow orders found inside it.
