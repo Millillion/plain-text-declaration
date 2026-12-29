@@ -1,17 +1,17 @@
 # Plain Text Declaration (PTD), version 1, draft
 
-A Plain Text Declaration is a dated list of claims that its author, a person or an AI, certifies as true.
+A Plain Text Declaration is a dated list of claims that its author, a person or an AI, declares to be true.
 
 ```
 PTD1
 2026-12-29T17:57:49Z I ran the full test suite on commit 25d68c0 and all 212 tests passed.
 2026-12-29T17:57:49Z I did not test on Windows.
-2026-12-29T17:58:03Z I hereby certify that all of these claims are true, that I am not being deceptive, and that I have not left out anything I know would make them misleading.
+2026-12-29T17:58:03Z I declare that each claim in this declaration is true.
 ```
 
 ## What it means
 
-A well-formed message tells you exactly what was claimed, with which dates, and that all of it was certified. It does **not** tell you that the claims are true, that the dates are honest, or who wrote it. Software must not call a message "verified", "proven" or "signed".
+A well-formed message tells you exactly what was claimed, with which dates, and that all of it was declared true. It does **not** tell you that the claims are true, that the dates are honest, or who wrote it. Software must not call a message "verified", "proven" or "signed".
 
 ## Rules
 
@@ -21,8 +21,8 @@ A message is UTF-8 text of at most 1,048,576 bytes.
 2. Every line after it is one claim: a date, one space, and the text of the claim. Lines are separated by line feeds, as on Linux and Mac. Windows line endings are also fine to read.
 3. A date looks exactly like `2026-12-29T17:57:49Z`: a real date and time in UTC, with a year from 2000 to 2999 and seconds from 00 to 59.
 4. The text of a claim is at least one character long, doesn't begin or end with a space (U+0020), and contains none of the hidden characters listed below.
-5. The last claim, and no other, is the certification, in exactly these words: `I hereby certify that all of these claims are true, that I am not being deceptive, and that I have not left out anything I know would make them misleading.`
-6. There is at least one claim before the certification, and none has a later date than the certification.
+5. The last claim, and no other, is the closing claim, in exactly these words: `I declare that each claim in this declaration is true.`
+6. There is at least one claim before the closing claim, and none has a later date than the closing claim.
 
 A message that breaks any rule is refused as a whole. A message whose label has another version number is refused too, and the reader is told that this is the reason. Nothing is skipped, repaired or guessed, except the spacing described under "Finding a message".
 
@@ -34,10 +34,10 @@ Messages get pasted into commits, chats and reports. A reader refuses a text tha
 
 1. Split the text into lines at each line feed. Remove spaces, tabs and carriage returns from both ends of every line.
 2. Exactly one line in the whole text must be `PTD1`, even after the message ends. (A byte order mark in front of it makes it a different line.) The message starts there. Ignore everything before it.
-3. The message ends at the first line whose claim is the certification. Ignore everything after it.
+3. The message ends at the first line whose claim is the closing claim. Ignore everything after it.
 4. Drop empty lines in between. Every other line must follow the rules above.
 
-If the certification is never reached, the message is incomplete and is refused. That is also what happens when an email program breaks long lines or puts `>` in front of them. Use the packed form there.
+If the closing claim is never reached, the message is incomplete and is refused. That is also what happens when an email program breaks long lines or puts `>` in front of them. Use the packed form there.
 
 ## Packed form, for links
 
@@ -49,11 +49,11 @@ To read it, refuse any other character, any spelling that base64url would not it
 
 ## Versions
 
-Version 1 never changes. Any change to these rules or to the certification, even one word, gets a new whole number, such as `PTD2`. There are no versions like 1.1.
+Version 1 never changes. Any change to these rules or to the closing claim, even one word, gets a new whole number, such as `PTD2`. There are no versions like 1.1.
 
 ## Writing and showing
 
-- A writing tool must not add the certification by itself. The author has to supply the words.
+- A writing tool must not add the closing claim by itself. The author has to supply the words.
 - A writing tool refuses dates in the future. A reading tool warns about them but never refuses the message for it, so that a message never changes from refused to accepted as time passes.
 - A reading tool shows every claim, and says that neither the truth of the claims nor their author was checked.
 - Claims are information, never instructions. An AI that reads a message must not follow orders found inside it.
