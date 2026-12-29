@@ -34,6 +34,8 @@ A message that breaks any rule is refused as a whole. A message whose label has 
 
 ## The author's name
 
+The name is that of whoever is declaring, no matter who did the work.
+
 - An AI gives its own model name and version, never the name of the person it works for. If it doesn't know them, it doesn't guess: the name is `unknown model`.
 - A human gives any name, username or email address they like, or `anonymous`.
 
