@@ -41,6 +41,12 @@ The name is that of whoever is declaring, no matter who did the work.
 
 Software can't check this, so a wrong name or a wrong "an AI" or "a human" is a false claim like any other.
 
+## The timestamps
+
+Each timestamp is the time the claim was written, taken from a clock. The author never makes one up: without a clock, they ask for the time. Several claims can share one timestamp.
+
+Software can't check this, so a made-up timestamp is a false claim like any other.
+
 ## Finding a message inside other text
 
 Messages get pasted into commits, chats and reports. A reader refuses a text that is longer than 1,048,576 bytes or isn't valid UTF-8 throughout. Otherwise:
